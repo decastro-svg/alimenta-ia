@@ -24,10 +24,10 @@ La evaluación es pequeña: solo hay tres positivos en el bloque de prueba, por 
 
 ## Evidencia de GitHub y pendientes
 
-- Repositorio creado como privado: https://github.com/decastro-svg/alimenta-ia.
+- Repositorio privado: https://github.com/decastro-svg/alimenta-ia.
 - Issue GH-04: https://github.com/decastro-svg/alimenta-ia/issues/1.
-- La rama `main` contiene el prototipo inicial; los cambios corregidos están en `feature/GH-04-calidad-y-reproducibilidad`.
-- Al generar este informe, aún no existe PR, revisión externa ni release; el workflow de CI se verificará después de publicar la rama.
+- PR #2: https://github.com/decastro-svg/alimenta-ia/pull/2; CI aprobada en el commit inicial de la rama de correcciones.
+- Se requiere una revisión/aprobación de otro colaborador antes de integrar. No se ha creado tag ni release.
 
-El archivo ZIP de entrada no incluía historial Git ni evidencias remotas. La persona responsable debe decidir si hace público el repositorio o invita a su docente como colaborador/revisor. No se inventan aprobaciones ni capturas.
+El archivo ZIP de entrada no incluía historial Git ni evidencias remotas. El repositorio permanece privado; para que el docente lo vea, su propietario debe hacerlo público o invitarlo como colaborador. No se inventan aprobaciones ni capturas.
 

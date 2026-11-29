@@ -8,7 +8,7 @@
 | SCI-02 | Pruebas | `tests/` | QA | Snapshot corregido; suite ejecutada localmente |
 | SCI-03 | Datos sintéticos | `data/` | Configuración y medición | CSV validado al cargar; datos ficticios |
 | SCI-04 | Documentación | `docs/`, `README.md` | Product Owner | Actualizada para describir resultados y límites verificados |
-| SCI-05 | Dependencias y configuración | `requirements.txt`, `pyproject.toml`, `.gitignore`, `.github/` | Configuración y medición | Python mínimo declarado como 3.12; workflow CI agregado. Repositorio privado `https://github.com/decastro-svg/alimenta-ia`; issue #1 creado. PR, revisión y release siguen pendientes |
+| SCI-05 | Dependencias y configuración | `requirements.txt`, `pyproject.toml`, `.gitignore`, `.github/` | Configuración y medición | Python mínimo declarado como 3.12; workflow de CI aprobado en PR #2. Repo privado; aprobación externa y release pendientes |
 
 ## Convenciones propuestas
 
@@ -23,5 +23,5 @@
 |---|---|---|
 | Validación de datos y CSV | `src/produccion.py`, `src/app.py`, `.gitignore` | Pruebas de tipos, campos vacíos, fechas, temperaturas, tasas CSV y etiquetas |
 | Holdout reproducible | `src/detector_ia.py`, `src/app.py` | 28 registros de entrenamiento y 12 de evaluación; métricas verificadas |
-| Ejecución y compatibilidad | `README.md`, `pyproject.toml`, `.github/workflows/tests.yml` | Python ≥3.12 declarado; workflow configurado, pendiente de ejecución remota |
+| Ejecución y compatibilidad | `README.md`, `pyproject.toml`, `.github/workflows/tests.yml` | Python ≥3.12 declarado; workflow configurado y aprobado en PR #2 |
 | Reporte y límites | `docs/plan_medicion.md`, `docs/estado_validacion.md` | Valores locales distinguidos de afirmaciones que requieren GitHub |

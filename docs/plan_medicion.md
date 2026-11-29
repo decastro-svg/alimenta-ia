@@ -2,9 +2,9 @@
 
 | Ámbito / métrica | Fórmula / método | Fuente | Resultado verificado | Interpretación |
 |---|---|---|---|---|
-| Pruebas automatizadas | aprobadas / ejecutadas × 100 | pytest local | 31 / 31 = 100 % | Suite ejecutada en el entorno local descrito en `estado_validacion.md`; no implica que GitHub Actions haya corrido. |
+| Pruebas automatizadas | aprobadas / ejecutadas × 100 | pytest local | 31 / 31 = 100 % | Suite local aprobada; el estado remoto de Actions se consulta en PR #2. |
 | Cobertura de requisitos | RF con al menos una prueba / RF totales × 100 | Matriz de trazabilidad | 5 / 5 = 100 % | Es trazabilidad de requisitos, no cobertura de líneas o ramas de código. |
-| PR revisados | PR con revisión aprobada / PR integrados × 100 | GitHub | Pendiente | Repo privado `https://github.com/decastro-svg/alimenta-ia`, issue #1 abierto; el PR y su revisión aún no existen. No afirmar 3/3 hasta tener evidencia. |
+| PR revisados | PR con revisión aprobada / PR integrados × 100 | GitHub | Revisión pendiente | PR #2 abierto y checks de CI aprobados; todavía no hay aprobación de otro colaborador ni integración. No afirmar 3/3 hasta tener evidencia. |
 | Cumplimiento del proyecto | tareas cerradas / tareas comprometidas × 100 | Tablero de tareas | No verificable | No se incluyó tablero ni historial de tickets. |
 | Producción / tasa global | defectuosas / producidas × 100 | `data/lotes_ejemplo.csv` | 1.046 / 39.937 = 2,62 % | Tasa agregada ponderada por unidades, no promedio simple de porcentajes por lote. |
 | IA / recall | TP / (TP + FN) | Holdout etiquetado | 2 / 3 = 66,7 % | 12 lotes de evaluación; una clasificación cambia el recall en 33,3 puntos. |
