@@ -1,8 +1,18 @@
 # Plan de calidad
+
 | Objetivo de calidad | Control preventivo | Prueba o evidencia | Responsable | Criterio de aceptación |
 |---|---|---|---|---|
-| Evitar registros inválidos | Validación en `validar_lote` y revisión de PR con la definición de terminado | Pruebas pytest de casos límite (cero, negativos, defectuosas > producidas, duplicado) | QA | 100 % de pruebas de validación aprobadas; ningún lote inválido aceptado |
-| Asegurar cambios trazables | Convención de ramas y commits; main protegida; ticket obligatorio | Historial de Git y PR vinculados a tickets | Configuración | 100 % de los cambios con ticket, PR revisado y pruebas |
-| Detectar fallas de IA | Semilla fija, datos de evaluación separados y advertencia orientativa | Recall y precisión sobre dataset etiquetado; revisión manual de alertas | QA y Medición | Valor reportado con limitaciones; la alerta siempre muestra la advertencia |
+| Evitar registros inválidos | Validación en `registrar_lote` y revisión de cambios | Casos de cantidades enteras y límites, identificadores/productos vacíos, duplicados, fecha y temperatura | QA | No aceptar cantidades no enteras, negativas, cero producido, defectuosas superiores a producidas, fecha no válida ni temperatura no finita |
+| Mantener coherencia del dataset | Validar cada fila al cargar el CSV y recomputar la tasa | Pruebas de tasas inconsistentes y etiquetas fuera de {0,1} | QA / Datos | Rechazar fila inválida con número de fila; no entrenar con CSV inconsistente |
+| Asegurar cambios trazables | Ticket, rama, PR y revisión obligatorios | Historial Git, PR vinculados y reporte CI | Configuración | 100 % de cambios integrados con evidencia; pendiente hasta contar con repositorio remoto |
+| Evaluar la IA sin fuga de datos | Semilla fija, scaler/modelo ajustados solo con entrenamiento | Prueba real del holdout y matriz de confusión | QA y medición | Reproducir la partición 28/12 y reportar recall/precisión con limitaciones; advertencia siempre visible |
+| Evitar exponer secretos | Ignorar archivos `.env*`, claves y tokens; escaneo antes de publicar | Prueba de patrones de `.gitignore` y revisión previa al push | Configuración | No subir secretos ni datos reales sensibles |
 
-Criterios de salida (liberación): cero defectos críticos abiertos, pruebas obligatorias aprobadas y PR revisados.
+## Criterios de salida propuestos
+
+- Suite local completa aprobada.
+- Ningún defecto crítico abierto, verificado en el gestor de trabajo.
+- PR revisados y CI aprobada en el repositorio remoto.
+- CSV y dependencias reproducibles; alertas descritas como orientación, no como decisión de inocuidad.
+
+Los dos últimos criterios requieren evidencia de GitHub/gestión del equipo y no se pueden certificar solo con el ZIP recibido.
