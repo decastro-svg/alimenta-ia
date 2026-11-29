@@ -8,7 +8,7 @@
 | SCI-02 | Pruebas | `tests/` | QA | Snapshot corregido; suite ejecutada localmente |
 | SCI-03 | Datos sintéticos | `data/` | Configuración y medición | CSV validado al cargar; datos ficticios |
 | SCI-04 | Documentación | `docs/`, `README.md` | Product Owner | Actualizada para describir resultados y límites verificados |
-| SCI-05 | Dependencias y configuración | `requirements.txt`, `pyproject.toml`, `.gitignore`, `.github/` | Configuración y medición | Python mínimo declarado como 3.12; workflow de CI aprobado en PR #2. Repo privado; aprobación externa y release pendientes |
+| SCI-05 | Dependencias y configuración | `requirements.txt`, `pyproject.toml`, `.gitignore`, `.github/` | Configuración y medición | Python mínimo declarado como 3.12; workflow de CI aprobado en PR #2. Repo privado; excepción de revisión aprobada por el responsable; release pendiente |
 
 ## Convenciones propuestas
 
