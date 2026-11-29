@@ -1,8 +1,19 @@
 # Plan de calidad
+
 | Objetivo de calidad | Control preventivo | Prueba o evidencia | Responsable | Criterio de aceptación |
 |---|---|---|---|---|
-| Evitar registros inválidos | Validación en `validar_lote` y revisión de PR con la definición de terminado | Pruebas pytest de casos límite (cero, negativos, defectuosas > producidas, duplicado) | QA | 100 % de pruebas de validación aprobadas; ningún lote inválido aceptado |
-| Asegurar cambios trazables | Convención de ramas y commits; main protegida; ticket obligatorio | Historial de Git y PR vinculados a tickets | Configuración | 100 % de los cambios con ticket, PR revisado y pruebas |
-| Detectar fallas de IA | Semilla fija, datos de evaluación separados y advertencia orientativa | Recall y precisión sobre dataset etiquetado; revisión manual de alertas | QA y Medición | Valor reportado con limitaciones; la alerta siempre muestra la advertencia |
+| Evitar registros inválidos | Validación en `registrar_lote` y revisión de cambios | Casos de cantidades enteras y límites, identificadores/productos vacíos, duplicados, fecha y temperatura | QA | No aceptar cantidades no enteras, negativas, cero producido, defectuosas superiores a producidas, fecha no válida ni temperatura no finita |
+| Mantener coherencia del dataset | Validar cada fila al cargar el CSV y recomputar la tasa | Pruebas de tasas inconsistentes y etiquetas fuera de {0,1} | QA / Datos | Rechazar fila inválida con número de fila; no entrenar con CSV inconsistente |
+| Asegurar cambios trazables | Ticket, rama, PR y revisión obligatorios | Issue #1, PR #2 y reporte CI | Configuración | Excepción aceptada por el responsable: PR #2 se integrará sin aprobación independiente; CI aprobada. El requisito académico de revisión por pares no se cumple |
+| Evaluar la IA sin fuga de datos | Semilla fija, scaler/modelo ajustados solo con entrenamiento | Prueba real del holdout y matriz de confusión | QA y medición | Reproducir la partición 28/12 y reportar recall/precisión con limitaciones; advertencia siempre visible |
+| Evitar exponer secretos | Ignorar archivos `.env*`, claves y tokens; escaneo antes de publicar | Prueba de patrones de `.gitignore` y revisión previa al push | Configuración | No subir secretos ni datos reales sensibles |
 
-Criterios de salida (liberación): cero defectos críticos abiertos, pruebas obligatorias aprobadas y PR revisados.
+## Criterios de salida propuestos
+
+- Suite local completa aprobada.
+- Ningún defecto crítico abierto, verificado en el gestor de trabajo.
+- PR revisados por otro integrante y CI aprobada; si el responsable autoriza una excepción, registrarla y marcar explícitamente el criterio de revisión como no cumplido.
+- CSV y dependencias reproducibles; alertas descritas como orientación, no como decisión de inocuidad.
+- Tag anotado y notas de release después de CI aprobada y tras resolver la revisión requerida o documentar una excepción.
+
+La aprobación por otro colaborador no ocurrió. El responsable autorizó integrar el PR #2 sin revisión independiente; es una excepción documentada y no equivale a cumplir el criterio académico de revisión por pares.
