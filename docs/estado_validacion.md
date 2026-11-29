@@ -25,11 +25,12 @@ La evaluación es pequeña: solo hay tres positivos en el bloque de prueba, por 
 ## Evidencia de GitHub y pendientes
 
 - Repositorio privado: https://github.com/decastro-svg/alimenta-ia.
-- Issue GH-04: https://github.com/decastro-svg/alimenta-ia/issues/1.
-- PR #2: https://github.com/decastro-svg/alimenta-ia/pull/2; checks de CI aprobados.
-- El responsable autorizó integrar sin aprobación independiente. Esta excepción queda registrada y **no satisface el criterio académico de revisión por pares**.
+- Issue GH-04 #1: https://github.com/decastro-svg/alimenta-ia/issues/1 (cerrado).
+- Issue GH-05 #3: https://github.com/decastro-svg/alimenta-ia/issues/3 (actualización de cierre).
+- PR #2: https://github.com/decastro-svg/alimenta-ia/pull/2 (integrado; merge `6544851626c89f55a17330ded399c6606b3220bc`; CI aprobada).
+- El responsable autorizó integrar sin aprobación independiente. La excepción queda registrada y **no satisface el criterio académico de revisión por pares**.
+- Tag y release `v1.0.1` planificados tras integrar el PR #4: https://github.com/decastro-svg/alimenta-ia/releases/tag/v1.0.1.
 - El repositorio permanece privado; para que el docente lo vea, su propietario debe hacerlo público o invitarlo como colaborador.
-- La creación del tag/release se realizará después del merge.
 
 El archivo ZIP de entrada no incluía historial Git ni evidencias remotas. No se inventan aprobaciones ni capturas.
 
